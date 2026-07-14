@@ -1,0 +1,804 @@
+/* ==========================================================================
+   1. GLOBAL STRUCTURE SETUP & VARIANT STYLE DESIGN SYSTEM
+   ========================================================================== */
+:root {
+    --bg-deep-space: #030712;
+    --card-glass-fill: rgba(17, 24, 39, 0.45);
+    --border-glass-tint: rgba(255, 255, 255, 0.05);
+    --neon-cyan-accent: #06b6d4;
+    --neon-indigo-glow: #6366f1;
+    --text-white-pure: #f9fafb;
+    --text-muted-dim: rgba(243, 244, 246, 0.65);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: "Inter", sans-serif;
+}
+
+html {
+    scroll-behavior: smooth;
+    background-color: var(--bg-deep-space);
+    overflow-x: hidden;
+}
+
+body {
+    color: var(--text-white-pure);
+    padding-top: 90px;
+    background-color: var(--bg-deep-space);
+}
+
+/* ==========================================================================
+   2. INTERACTIVE FLUID SPLASH CANVAS CONFIGURATION
+   ========================================================================== */
+.chrono-bg-container,
+#aurora-viewport {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: 1;                 /* Sits right above your base body color layer */
+    overflow: hidden;
+    pointer-events: none;       /* Essential: permits mouse tracking while allowing clicks to pass through */
+    background-color: #0b0b0e;   /* Deep space theme baseline backplate */
+}
+
+/* Forces the fluid simulation canvas to adaptively expand fully */
+.chrono-bg-container canvas,
+#fluid-canvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100% !important;
+    height: 100% !important;
+    display: block;
+    pointer-events: none;       /* Secondary layer safety to avoid trap loops */
+}
+
+/* Light rays container: sits inside #aurora-viewport, drawn on top of the
+   fluid canvas but still behind all real page content (z-index handled by
+   parent #aurora-viewport, which stays at z-index: 1) */
+#light-rays-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 2;                 /* above #fluid-canvas, still below page content */
+}
+
+#light-rays-container canvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100% !important;
+    height: 100% !important;
+    display: block;
+}
+
+/* ==========================================================================
+   3. FLOATING BLUR NAVIGATION HEADER ARCHITECTURE
+   ========================================================================== */
+.topbar-nav {
+    position: fixed;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 1200px;
+    max-width: 95%;
+    height: 64px;
+    background: rgba(10, 15, 30, 0.5);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid var(--border-glass-tint);
+    border-radius: 16px;
+    z-index: 1000;              /* Stays explicitly on top of all page elements */
+    transition: all 0.4s ease;
+}
+
+.nav-wrapper {
+    width: 100%;
+    height: 100%;
+    padding: 0 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.nav-left ul, .nav-right ul {
+    list-style: none;
+    display: flex;
+    gap: 20px;
+}
+
+.nav-left ul li a, .nav-right ul li a {
+    color: var(--text-muted-dim);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 12px;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+}
+
+.nav-right ul li a:hover, .nav-right ul li a.active {
+    color: var(--text-white-pure);
+    background: rgba(255, 255, 255, 0.05);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+/* ==========================================================================
+   4. HERO VIEWPORT DISPLAY & GEOMETRIC PROFILE ELEMENTS
+   ========================================================================== */
+.hero-viewport {
+    min-height: calc(85vh - 90px);
+    display: flex;
+    align-items: center;
+    padding: 40px 0;
+    position: relative;
+    z-index: 2;                 /* Elevates content safely above the active canvas layer */
+}
+
+.hero-container {
+    width: 1200px;
+    max-width: 90%;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 80px;
+    align-items: center;
+}
+
+.hero-media-wrapper {
+    position: relative;
+    display: flex;
+    justify-content: center;
+}
+
+.geometric-card-frame {
+    position: relative;
+    width: 340px;
+    height: 420px;
+    border-radius: 24px;
+    padding: 2px;
+    isolation: isolate;         /* keeps the glow layer contained to this card */
+    background: linear-gradient(160deg, rgba(6, 182, 212, 0.55), rgba(99, 102, 241, 0.55));
+    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.4);
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+.geometric-card-frame:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 35px 65px rgba(0, 0, 0, 0.45), 0 0 50px rgba(6, 182, 212, 0.2);
+}
+
+/* Slow, subtle ambient glow breathing behind the card — professional, not flashy */
+.geometric-card-frame::before {
+    content: "";
+    position: absolute;
+    inset: -24px;
+    border-radius: 34px;
+    background: radial-gradient(circle at 50% 40%, rgba(6, 182, 212, 0.22), transparent 70%);
+    z-index: -1;
+    animation: breathe-glow 5s ease-in-out infinite;
+}
+
+@keyframes breathe-glow {
+    0%, 100% { opacity: 0.5; transform: scale(1); }
+    50%      { opacity: 0.9; transform: scale(1.04); }
+}
+
+.glass-mesh-frame {
+    width: 100%;
+    height: 100%;
+    background: #0b111e;
+    border-radius: 22px;
+    overflow: hidden;
+    position: relative;
+}
+
+.profile-avatar-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s ease;
+}
+
+.geometric-card-frame:hover .profile-avatar-img {
+    transform: scale(1.04);
+}
+
+/* Light shine sweeping across the photo on hover */
+.glass-mesh-frame::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -150%;
+    width: 55%;
+    height: 100%;
+    background: linear-gradient(115deg, transparent, rgba(255, 255, 255, 0.16), transparent);
+    transform: skewX(-20deg);
+    transition: left 0.9s ease;
+    pointer-events: none;
+}
+
+.geometric-card-frame:hover .glass-mesh-frame::after {
+    left: 150%;
+}
+
+.status-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(6, 182, 212, 0.06);
+    border: 1px solid rgba(6, 182, 212, 0.15);
+    color: var(--neon-cyan-accent);
+    padding: 6px 14px;
+    font-size: 12px;
+    font-weight: 600;
+    border-radius: 30px;
+    margin-bottom: 24px;
+}
+
+.pulse-dot {
+    width: 6px;
+    height: 6px;
+    background: var(--neon-cyan-accent);
+    border-radius: 50%;
+    animation: beacon 1.8s infinite;
+}
+
+@keyframes beacon {
+    0% { transform: scale(0.9); opacity: 1; }
+    50% { transform: scale(1.4); opacity: 0.4; }
+    100% { transform: scale(0.9); opacity: 1; }
+}
+
+.hero-typography-wrapper h1 {
+    font-size: 54px;
+    font-weight: 800;
+    letter-spacing: -1.5px;
+    margin-bottom: 8px;
+}
+
+.gradient-text {
+    background: linear-gradient(to right, #06b6d4, #818cf8);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.hero-typography-wrapper h2 {
+    font-size: 26px;
+    color: var(--text-white-pure);
+    font-weight: 400;
+    margin-bottom: 20px;
+}
+
+.hero-typography-wrapper p {
+    color: var(--text-muted-dim);
+    line-height: 1.7;
+    font-size: 16px;
+    margin-bottom: 32px;
+}
+
+.action-button-matrix {
+    display: flex;
+    gap: 16px;
+}
+
+.btn-primary-action {
+    background: var(--text-white-pure);
+    color: var(--bg-deep-space);
+    text-decoration: none;
+    padding: 14px 28px;
+    border-radius: 12px;
+    font-weight: 600;
+    font-size: 14px;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    transition: all 0.3s ease;
+}
+.btn-primary-action:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 20px rgba(255, 255, 255, 0.1);
+}
+
+.btn-secondary-action {
+    border: 1px solid var(--border-glass-tint);
+    background: rgba(255, 255, 255, 0.02);
+    color: var(--text-white-pure);
+    text-decoration: none;
+    padding: 14px 28px;
+    border-radius: 12px;
+    font-weight: 600;
+    font-size: 14px;
+    transition: all 0.3s ease;
+}
+.btn-secondary-action:hover {
+    background: rgba(255, 255, 255, 0.05);
+    transform: translateY(-2px);
+}
+
+/* ==========================================================================
+   5. PROFILE INTERACTION HUB GRID SYSTEM (TAB MODULES)
+   ========================================================================== */
+.hub-viewport {
+    padding: 100px 0;
+    position: relative;
+    z-index: 2;                 /* Elevates panels over background fluid waves */
+}
+
+.hub-container {
+    width: 900px;
+    max-width: 90%;
+    margin: 0 auto;
+}
+
+.hub-tab-navigator {
+    display: flex;
+    justify-content: center;
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid var(--border-glass-tint);
+    padding: 6px;
+    border-radius: 14px;
+    gap: 8px;
+    margin-bottom: 40px;
+}
+
+.hub-tab-btn {
+    background: none;
+    border: none;
+    color: var(--text-muted-dim);
+    padding: 12px 24px;
+    font-weight: 600;
+    font-size: 14px;
+    border-radius: 10px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.3s ease;
+}
+
+.hub-tab-btn.active, .hub-tab-btn:hover {
+    color: var(--text-white-pure);
+    background: rgba(255, 255, 255, 0.06);
+}
+
+.hub-panel {
+    display: none;
+}
+.hub-panel.active {
+    display: block;
+    animation: fadeIn 0.5s ease-out forwards;
+}
+
+.glass-panel-card {
+    background: var(--card-glass-fill);
+    border: 1px solid var(--border-glass-tint);
+    backdrop-filter: blur(12px);
+    padding: 40px;
+    border-radius: 24px;
+}
+
+.academic-subheading {
+    color: var(--neon-cyan-accent);
+    font-size: 14px;
+    font-weight: 600;
+    margin: 8px 0 20px 0;
+}
+
+.panel-body-text {
+    color: var(--text-muted-dim);
+    line-height: 1.8;
+    font-size: 15px;
+}
+
+.mini-experience-timeline {
+    margin-top: 30px;
+    border-left: 2px solid rgba(255, 255, 255, 0.06);
+    padding-left: 20px;
+}
+.timeline-item {
+    position: relative;
+    margin-bottom: 25px;
+}
+.timeline-item:last-child {
+    margin-bottom: 0;
+}
+.timeline-item::before {
+    content: '';
+    position: absolute;
+    left: -26px;
+    top: 5px;
+    width: 10px;
+    height: 10px;
+    background: var(--neon-cyan-accent);
+    border-radius: 50%;
+}
+.time-stamp {
+    font-size: 12px;
+    color: var(--text-muted-dim);
+}
+
+/* TECHNICAL CLOUD SYSTEM MATRIX */
+.skills-grid-layout {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.skill-category-box {
+    background: var(--card-glass-fill);
+    border: 1px solid var(--border-glass-tint);
+    padding: 28px;
+    border-radius: 20px;
+    backdrop-filter: blur(12px);
+}
+
+.category-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 20px;
+    color: var(--neon-cyan-accent);
+}
+
+.tag-cloud-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.tag-cloud-container span {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    padding: 6px 12px;
+    font-size: 13px;
+    border-radius: 8px;
+    color: var(--text-white-pure);
+}
+
+/* CREDENTIALS/CERTIFICATIONS GRID LAYOUT */
+.certifications-grid-layout {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+}
+.credential-card {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    background: var(--card-glass-fill);
+    border: 1px solid var(--border-glass-tint);
+    padding: 20px;
+    border-radius: 16px;
+    backdrop-filter: blur(12px);
+}
+.cred-icon {
+    font-size: 24px;
+    color: var(--neon-cyan-accent);
+}
+.cred-info h5 {
+    font-size: 15px;
+    font-weight: 600;
+}
+.cred-vendor {
+    font-size: 12px;
+    color: var(--text-muted-dim);
+}
+
+/* ==========================================================================
+   6. PORTFOLIO LAB CARD GRID (FEATURED PROJECTS MODULE)
+   ========================================================================== */
+.projects-viewport {
+    padding: 80px 0;
+    position: relative;
+    z-index: 2;                 /* Keeps grid mouse highlights and clicks unhindered */
+}
+
+.projects-container {
+    width: 1200px;
+    max-width: 90%;
+    margin: 0 auto;
+}
+
+.section-heading-blockText {
+    margin-bottom: 40px;
+}
+
+.section-tag-badge {
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: var(--neon-cyan-accent);
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.section-heading-blockText h2 {
+    font-size: 32px;
+    margin-top: 5px;
+    font-weight: 700;
+}
+
+.portfolio-projects-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+}
+
+.architectural-project-card {
+    background: linear-gradient(180deg, rgba(255,255,255,0.03) 0%, rgba(255,255,255,0) 100%);
+    border: 1px solid var(--border-glass-tint);
+    border-radius: 24px;
+    padding: 32px;
+    backdrop-filter: blur(8px);
+    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.architectural-project-card:hover {
+    transform: translateY(-5px);
+    border-color: rgba(6, 182, 212, 0.3);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+}
+
+.project-headline-box {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 16px;
+    color: var(--neon-cyan-accent);
+    font-size: 20px;
+}
+
+.architectural-project-card p {
+    color: var(--text-muted-dim);
+    font-size: 14px;
+    line-height: 1.6;
+    margin-bottom: 24px;
+}
+
+.project-pill-stack {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 24px;
+}
+
+.project-pill-stack span {
+    background: rgba(6, 182, 212, 0.05);
+    color: #a5f3fc;
+    font-size: 12px;
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-weight: 500;
+}
+
+.project-hyperlink-footer a {
+    color: var(--text-white-pure);
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: color 0.3s ease;
+}
+.project-hyperlink-footer a:hover {
+    color: var(--neon-cyan-accent);
+}
+
+/* ==========================================================================
+   7. INTERACTIVE INPUT TRANSMISSION DESK (CONTACT SYSTEM)
+   ========================================================================== */
+.contact-viewport {
+    padding: 100px 0;
+    position: relative;
+    z-index: 2;                 /* Protects text-fields and labels from canvas overlays */
+}
+
+.contact-card-frame {
+    width: 760px;
+    max-width: 90%;
+    margin: 0 auto;
+    background: var(--card-glass-fill);
+    border: 1px solid var(--border-glass-tint);
+    padding: 50px;
+    border-radius: 28px;
+    backdrop-filter: blur(16px);
+}
+
+.contact-header-block {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.contact-header-block p {
+    color: var(--text-muted-dim);
+    font-size: 15px;
+    margin-top: 8px;
+}
+
+.input-grid-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin-bottom: 20px;
+}
+
+.form-input-wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 20px;
+}
+
+.form-input-wrapper label {
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--text-muted-dim);
+    font-weight: 600;
+}
+
+.form-input-wrapper input, .form-input-wrapper textarea {
+    background: rgba(0, 0, 0, 0.2);
+    border: 1px solid var(--border-glass-tint);
+    padding: 14px;
+    border-radius: 10px;
+    color: var(--text-white-pure);
+    font-size: 14px;
+    transition: all 0.3s ease;
+}
+
+/* Make sure focusing targets text parameters precisely */
+.form-input-wrapper input:focus, .form-input-wrapper textarea:focus {
+    outline: none;
+    border-color: var(--neon-cyan-accent);
+    box-shadow: 0 0 10px rgba(6, 182, 212, 0.15);
+}
+
+.submit-action-btn {
+    width: 100%;
+    padding: 16px;
+    background: var(--text-white-pure);
+    color: var(--bg-deep-space);
+    border: none;
+    border-radius: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    font-size: 15px;
+    transition: all 0.3s ease;
+}
+.submit-action-btn:hover {
+    background: #e5e7eb;
+    transform: translateY(-1px);
+}
+
+/* ==========================================================================
+   8. FOOTER BASE ARCHITECTURE
+   ========================================================================== */
+.baseline-footer {
+    border-top: 1px solid var(--border-glass-tint);
+    padding: 30px 0;
+    background: rgba(3, 7, 18, 0.4);
+    backdrop-filter: blur(5px);
+    position: relative;
+    z-index: 2;                 /* Keeps footer links clickable */
+}
+.footer-container {
+    width: 1200px;
+    max-width: 90%;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 13px;
+    color: var(--text-muted-dim);
+}
+.social-icon-links {
+    display: flex;
+    gap: 16px;
+}
+.social-icon-links a {
+    color: var(--text-muted-dim);
+    font-size: 16px;
+    transition: color 0.3s ease;
+}
+.social-icon-links a:hover {
+    color: var(--neon-cyan-accent);
+}
+
+/* ==========================================================================
+   9. CORE ANIMATION UTILITIES & TRANSITIONS
+   ========================================================================== */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* ==========================================================================
+   10. RESPONSIVE LAYOUT BREAKPOINTS
+   ========================================================================== */
+@media (max-width: 1250px) {
+    .topbar-nav {
+        width: 95%;
+    }
+}
+
+@media (max-width: 992px) {
+    .hero-container {
+        grid-template-columns: 1fr;
+        gap: 40px;
+        text-align: center;
+    }
+    .hero-media-wrapper {
+        order: -1; 
+    }
+    .action-button-matrix {
+        justify-content: center;
+    }
+    .portfolio-projects-grid, .skills-grid-layout, .certifications-grid-layout {
+        grid-template-columns: 1fr;
+    }
+    .nav-left {
+        display: none; 
+    }
+    .nav-right {
+        width: 100%;
+    }
+    .nav-right ul {
+        justify-content: space-around;
+        width: 100%;
+        gap: 5px;
+    }
+    .nav-right ul li a {
+        font-size: 12px;
+        padding: 6px 8px;
+    }
+}
+
+@media (max-width: 768px) {
+    body {
+        padding-top: 80px;
+    }
+    .hero-typography-wrapper h1 {
+        font-size: 38px;
+    }
+    .hero-typography-wrapper h2 {
+        font-size: 20px;
+    }
+    .hub-tab-navigator {
+        flex-direction: column;
+        gap: 4px;
+    }
+    .hub-tab-btn {
+        width: 100%;
+        justify-content: center;
+    }
+    .input-grid-row {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+    .contact-card-frame {
+        padding: 30px 20px;
+    }
+    .footer-container {
+        flex-direction: column;
+        gap: 16px;
+        text-align: center;
+    }
+}

@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kritika Kumari | AI/ML & Full-Stack Developer Portfolio</title>
+    <link href="css/style.css" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&family=Playfair+Display:ital,wght@0,600;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+	<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/ogl@0.0.50/dist/ogl.umd.js"></script>
+</head>
+<body>
+<!-- SYSTEM EFFECT VIEWPORT LAYER -->
+<div id="aurora-viewport" style="width: 100vw; height: 100vh; position: fixed; top: 0; left: 0; z-index: 1; pointer-events: none;">
+    <!-- Layer 1: Fluid Splash Canvas -->
+    <canvas id="fluid-canvas" style="width: 100%; height: 100%; position: absolute; top: 0; left: 0; display: block;"></canvas>
+    
+    <!-- Layer 2: Light Rays Container -->
+    <div id="light-rays-container" style="width: 100%; height: 100%; position: absolute; top: 0; left: 0; overflow: hidden; pointer-events: none;"></div>
+</div>
+<!-- SPLASH CURSOR WEBGL LAYER CONTAINER 
+<div id="aurora-viewport" style="width: 100vw; height: 100vh; position: fixed; top: 0; left: 0; z-index: 1; pointer-events: none;">
+    <canvas id="fluid-canvas" style="width: 100%; height: 100%; display: block;"></canvas>
+</div>-->
+
+<!-- FLOATING TOP NAVIGATION ARCHITECTURE -->
+<header>
+    <nav class="topbar-nav">
+        <div class="nav-wrapper">
+            <div class="nav-left">
+                <ul>
+                    <li><a href="mailto:kritikakumari25022006@gmail.com"><i class="fa-solid fa-envelope"></i> kritikakumari25022006@gmail.com</a></li>
+                </ul>
+            </div>
+            <div class="nav-right">
+                <ul>
+                    <li><a href="#profile-hub" class="nav-link active" data-target-tab="about-tab"><i class="fa-solid fa-address-card"></i> About</a></li>
+                    <li><a href="#profile-hub" class="nav-link" data-target-tab="skills-tab"><i class="fa-solid fa-brain"></i> Skills</a></li>
+                    <li><a href="#profile-hub" class="nav-link" data-target-tab="cert-tab"><i class="fa-solid fa-ribbon"></i> Certifications</a></li>
+                    <li><a href="#projects" class="nav-link"><i class="fa-solid fa-cubes"></i> Projects</a></li>
+                    <li><a href="#contact" class="nav-link"><i class="fa-solid fa-comment-dots"></i> Contact</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+</header>
+
+<!-- HERO OVERTURE INTERFACE -->
+<section class="hero-viewport">
+    <div class="hero-container">
+        
+        <!-- GEOMETRIC SHAPESHIFTER FRAME LAYER -->
+        <div class="hero-media-wrapper">
+            <div class="geometric-card-frame">
+                <div class="glass-mesh-frame">
+                    <img src="images/me.png" alt="Kritika Kumari" class="profile-avatar-img">
+                </div>
+            </div>
+        </div>
+        
+        <!-- TYPOGRAPHIC STATEMENT LAYER -->
+        <div class="hero-typography-wrapper animate__animated animate__fadeInUp">
+            <span class="status-badge"><span class="pulse-dot"></span> Open to Internships & Placements</span>
+            <h1>Hi, I'm <span class="gradient-text">Kritika Kumari</span></h1>
+            <h2>AI/ML & Full-Stack Engineer</h2>
+            <p>
+                Computer Science undergraduate student specializing in Artificial Intelligence and Machine Learning. 
+                Passionate about bridging intelligent backend architecture models with elegant, high-performance UI frameworks.
+            </p>
+            <div class="action-button-matrix">
+                <a href="./files/RESUME.pdf" download class="btn-primary-action">
+                    <i class="fa-solid fa-cloud-arrow-down"></i> Download Resume
+                </a>
+                <a href="#contact" class="btn-secondary-action">Let's Connect</a>
+            </div>
+        </div>
+        
+    </div>
+</section>
+
+<!-- THE RESUME KINETIC PROFILE HUB -->
+<section id="profile-hub" class="hub-viewport">
+    <div class="hub-container">
+        
+        <div class="hub-tab-navigator">
+            <button class="hub-tab-btn active" data-target="about-tab"><i class="fa-solid fa-user"></i> Profile Summary</button>
+            <button class="hub-tab-btn" data-target="skills-tab"><i class="fa-solid fa-code-branch"></i> Technical Skills</button>
+            <button class="hub-tab-btn" data-target="cert-tab"><i class="fa-solid fa-certificate"></i> Certifications</button>
+        </div>
+
+        <div class="hub-viewport-display">
+
+            <!-- ABOUT TAB PANEL -->
+            <div id="about-tab" class="hub-panel active">
+                <div class="glass-panel-card">
+                    <h3>Computer Science Undergrad @ Sri Sri University</h3>
+                    <p class="academic-subheading"><i class="fa-solid fa-graduation-cap"></i> B.Tech in Computer Science & Engineering (AI/ML) | CGPA: 8.25/10.0</p>
+                    <p class="panel-body-text">
+                        I am a focused developer skilled in building real-world software solutions. From deploying scalable machine learning models with PyTorch and TensorFlow to managing dynamic responsive microfrontends, I leverage structured architectural design patterns to implement user-focused experiences.
+                    </p>
+                    <div class="mini-experience-timeline">
+                        <div class="timeline-item">
+                            <span class="time-stamp">Jun 2026 - Jul 2026</span>
+                            <h4>Full Stack Development Intern</h4>
+                            <h5>Odisha Computer Application Centre (OCAC)</h5>
+                        </div>
+                        <div class="timeline-item">
+                            <span class="time-stamp">2025</span>
+                            <h4>Python Developer Intern</h4>
+                            <h5>Pinnacle Labs</h5>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TECH STACK MATRIX PANEL -->
+            <div id="skills-tab" class="hub-panel">
+                <div class="skills-grid-layout">
+                    
+                    <div class="skill-category-box">
+                        <div class="category-header"><i class="fa-solid fa-brain"></i> <h4>Machine Learning</h4></div>
+                        <div class="tag-cloud-container">
+                            <span>NumPy</span><span>Pandas</span><span>Scikit-learn</span><span>TensorFlow</span><span>PyTorch</span>
+                        </div>
+                    </div>
+
+                    <div class="skill-category-box">
+                        <div class="category-header"><i class="fa-solid fa-laptop-code"></i> <h4>Web & Frontend</h4></div>
+                        <div class="tag-cloud-container">
+                            <span>React.js</span><span>JavaScript (ES6+)</span><span>HTML5</span><span>CSS3</span><span>WordPress</span>
+                        </div>
+                    </div>
+
+                    <div class="skill-category-box">
+                        <div class="category-header"><i class="fa-solid fa-database"></i> <h4>Data & Platforms</h4></div>
+                        <div class="tag-cloud-container">
+                            <span>MongoDB</span><span>SQL</span><span>Git</span><span>GitHub</span><span>VS Code</span>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- CERTIFICATIONS PANEL -->
+            <div id="cert-tab" class="hub-panel">
+                <div class="certifications-grid-layout">
+                    <div class="credential-card">
+                        <div class="cred-icon"><i class="fa-brands fa-python"></i></div>
+                        <div class="cred-info"><h5>Python Essentials</h5><span class="cred-vendor">Cisco Networking Academy</span></div>
+                    </div>
+                    <div class="credential-card">
+                        <div class="cred-icon"><i class="fa-solid fa-robot"></i></div>
+                        <div class="cred-info"><h5>Introduction to AI Concepts</h5><span class="cred-vendor">Microsoft</span></div>
+                    </div>
+                    <div class="credential-card">
+                        <div class="cred-icon"><i class="fa-solid fa-chart-pie"></i></div>
+                        <div class="cred-info"><h5>Discover Data Analysis</h5><span class="cred-vendor">Microsoft</span></div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- PROJECTS GRID MODULE -->
+<section id="projects" class="projects-viewport">
+    <div class="projects-container">
+        <div class="section-heading-blockText">
+            <span class="section-tag-badge">MY LAB</span>
+            <h2>Featured Productions</h2>
+        </div>
+
+        <div class="portfolio-projects-grid">
+            
+            <div class="architectural-project-card">
+                <div class="card-interior-wrapper">
+                    <div class="project-headline-box">
+                        <i class="fa-solid fa-route"></i>
+                        <h3>AI-Powered Group Travel Planner</h3>
+                    </div>
+                    <p>A multi-agent travel platform built with React.js and Node.js. Integrates OpenAI GPT-4o via LangChain for seamless itinerary compilation and Scikit-learn algorithms for grouping choices dynamically.</p>
+                    <div class="project-pill-stack">
+                        <span>React.js</span><span>Node.js</span><span>LangChain</span><span>OpenAI API</span><span>PostgreSQL</span>
+                    </div>
+                    <div class="project-hyperlink-footer">
+                        <a href="https://github.com/kritika52-52/VoyageAI-Workspace.git" target="_blank" class="repo-link-btn"><i class="fa-brands fa-github"></i> Inspect Code base</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="architectural-project-card">
+                <div class="card-interior-wrapper">
+                    <div class="project-headline-box">
+                        <i class="fa-solid fa-house-signal"></i>
+                        <h3>Earthquake Prediction Dashboard</h3>
+                    </div>
+                    <p>An interactive, data-driven system built with Streamlit visualizing real-time seismic configurations. Powered by an end-to-end Python pipeline engineered using PyTorch and TensorFlow.</p>
+                    <div class="project-pill-stack">
+                        <span>Python</span><span>PyTorch</span><span>TensorFlow</span><span>Streamlit</span><span>Docker</span>
+                    </div>
+                    <div class="project-hyperlink-footer">
+                        <a href="https://github.com/kritika52-52" target="_blank" class="repo-link-btn"><i class="fa-brands fa-github"></i> View Repository</a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- INTERACTIVE CONTACT FORM AND CONNECTIONS LINK -->
+<section id="contact" class="contact-viewport">
+    <div class="contact-card-frame">
+        <div class="contact-header-block">
+            <span class="section-tag-badge">INBOX</span>
+            <h2>Initialize a Connection</h2>
+            <p>Let's talk internships, projects, or discuss structural code logic. Reach out below!</p>
+        </div>
+
+        <form action="https://api.web3forms.com/submit" method="POST" id="interactive-contact-form">
+            <input type="hidden" name="access_key" value="3aa43aa7-dad0-492e-9d0b-f9dc1cd37ad7">
+            <input type="checkbox" name="botcheck" style="display: none;">
+            
+            <div class="input-grid-row">
+                <div class="form-input-wrapper">
+                    <label>Your Identity</label>
+                    <input type="text" name="visitor_name" placeholder="Name or Company" required>
+                </div>
+                <div class="form-input-wrapper">
+                    <label>Electronic Address</label>
+                    <input type="email" name="visitor_email" placeholder="example@domain.com" required>
+                </div>
+            </div>
+            <div class="form-input-wrapper">
+                <label>Transmission Content</label>
+                <textarea name="visitor_message" rows="5" placeholder="Type your message details here..." required></textarea>
+            </div>
+            
+            <input type="hidden" name="from_name" value="Kritika Kumari Portfolio Hub Link">
+            
+            <button type="submit" class="submit-action-btn">
+                <i class="fa-solid fa-paper-plane"></i> Dispatch Message
+            </button>
+        </form>
+    </div>
+</section>
+
+<!-- MINIMALIST TRACEFOOTER LAYER -->
+<footer class="baseline-footer">
+    <div class="footer-container">
+        <p>&copy; 2026 Kritika Kumari. Engineered securely with semantic layouts.</p>
+        <div class="social-icon-links">
+            <a href="https://linkedin.com/in/kritika-kumari-k25p03" target="_blank"><i class="fa-brands fa-linkedin-in"></i></a>
+            <a href="https://github.com/kritika52-52" target="_blank"><i class="fa-brands fa-github"></i></a>
+        </div>
+    </div>
+</footer>
+
+<script src="js/script.js"></script>
+</body>
+</html>
